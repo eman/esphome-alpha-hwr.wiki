@@ -4,11 +4,11 @@ Welcome to the official documentation for the **Grundfos ALPHA HWR ESPHome compo
 
 ## Wiki Navigation
 
-* **[Configuration Guide](Configuration-Guide.md)** - *(How-to Guide)* Walk through creating your ESPHome configuration, from minimal telemetry to full authentication using packages.
-* **[Pump Modes Explained](Pump-Modes.md)** - *(Explanation)* Understand the hydrodynamics of the different operating modes and choose the right one for your home.
-* **[Entities Reference](Entities-Reference.md)** - *(Reference)* A complete dictionary of every sensor, text sensor, and control exposed by this component.
-* **[Managing Schedules](Schedules.md)** - *(How-to Guide)* Learn how to interact with and program the pump's built-in 24/7 hardware scheduler.
-* **[Automation Examples](Automations.md)** - *(How-to Guide)* Copy-paste ESPHome and Home Assistant automations for smart presence, geofencing, and DHW demand tracking.
+* **[Configuration Guide](Configuration-Guide)** - *(How-to Guide)* Walk through creating your ESPHome configuration, from minimal telemetry to full authentication using packages.
+* **[Pump Modes Explained](Pump-Modes)** - *(Explanation)* Understand the hydrodynamics of the different operating modes and choose the right one for your home.
+* **[Entities Reference](Entities-Reference)** - *(Reference)* A complete dictionary of every sensor, text sensor, and control exposed by this component.
+* **[Managing Schedules](Schedules)** - *(How-to Guide)* Learn how to interact with and program the pump's built-in 24/7 hardware scheduler.
+* **[Automation Examples](Automations)** - *(How-to Guide)* Copy-paste ESPHome and Home Assistant automations for smart presence, geofencing, and DHW demand tracking.
 
 ---
 
