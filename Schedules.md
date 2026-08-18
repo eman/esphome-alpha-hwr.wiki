@@ -12,7 +12,7 @@ To interact with schedules, you must use the schedule packages in your ESPHome c
 
 ```yaml
 packages:
-  # The base pairing package (required for authentication)
+  # The base pairing package (sets up the BLE bond)
   alpha_hwr: github://eman/esphome-alpha-hwr/packages/alpha_hwr_pairing.yaml@v0.9.0
   # Adds the schedule toggle switch, mode select, and JSON text sensor
   alpha_hwr_schedule: github://eman/esphome-alpha-hwr/packages/alpha_hwr_schedule.yaml@v0.9.0

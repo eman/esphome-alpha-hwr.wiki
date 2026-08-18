@@ -10,7 +10,6 @@ components/alpha_hwr/
 ├── core::                       # Foundation layer
 │   ├── transport.h/cpp          # BLE I/O, command queue, FSM transaction manager
 │   ├── session.h/cpp            # Connection state machine
-│   ├── auth.h/cpp               # Authentication handshake
 │   └── ble_connection_manager   # BLE connection lifecycle
 ├── protocol::                   # Protocol layer (stateless)
 │   ├── codec.h/cpp              # Endianness-safe encoding/decoding, CRC
@@ -31,7 +30,7 @@ components/alpha_hwr/
 ## Layers
 
 - **`alpha_hwr`** — Thin facade. Delegates all work to services. No direct protocol manipulation.
-- **`core::`** — Manages BLE I/O, connection state, and authentication. The transport uses a command queue and 3-state FSM (`IDLE` → `SENDING_CHUNKS` → `AWAITING_RESPONSE`) to stay non-blocking inside ESPHome's event loop.
+- **`core::`** — Manages BLE I/O and connection state. The transport uses a command queue and 3-state FSM (`IDLE` → `SENDING_CHUNKS` → `AWAITING_RESPONSE`) to stay non-blocking inside ESPHome's event loop.
 - **`protocol::`** — Stateless frame builders and parsers. Pure functions with no side effects. Fully unit-testable on host without hardware.
 - **`services::`** — One service per domain. Each owns all operations for its area (telemetry, control, schedules, etc.).
 
@@ -39,7 +38,7 @@ components/alpha_hwr/
 
 - **Non-blocking transport**: 50ms pacing between commands; only one command in flight at a time.
 - **Response matching**: Flexible Object/Sub-ID matching handles pump firmware quirks (SubID 0 wildcard responses).
-- **Time sync**: Automatic daily RTC synchronization via SNTP; initial sync fires 2 seconds after authentication.
+- **Time sync**: Automatic daily RTC synchronization via SNTP; initial sync fires 2 seconds after the session becomes ready.
 - **Namespace organization**: ESPHome requires a flat file structure, so layering is achieved via C++ namespaces (`esphome::alpha_hwr::core`, `::protocol`, `::services`) rather than subdirectories.
 
 ## Adding New Features

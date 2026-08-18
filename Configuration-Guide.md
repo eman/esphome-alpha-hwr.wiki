@@ -50,11 +50,11 @@ alpha_hwr:
 
 ---
 
-## 3. Advanced Configuration (Authentication & Control)
+## 3. Advanced Configuration (Pairing & Control)
 
-To control the pump (change modes, set schedules) or read advanced diagnostic sensors (like AC/DC voltage and internal errors), you must authenticate with the pump. 
+To control the pump (change modes, set schedules) or read advanced diagnostic sensors (like AC/DC voltage and internal errors), the ESP32 needs a BLE bond with the pump.
 
-This is done by setting `enable_pairing: true`. During the first connection, the ESP32 will negotiate a bond with the pump.
+This is done by setting `enable_pairing: true`. During the first connection, the ESP32 will negotiate a bond with the pump. This is ordinary BLE pairing — there is no application-level login or unlock step, despite what this page and the protocol notes used to say.
 
 ```yaml
 alpha_hwr:
@@ -82,7 +82,7 @@ alpha_hwr:
 
 The component also provides tuning parameters to adjust its behavior. These are entirely optional but can be useful for debugging or highly specific setups:
 
-* `reconnect_settle_time` (Time, default: `0s`): The delay after a disconnect before the ESP32 attempts to reconnect. If your pump takes a moment to boot up and prepare its encryption keys after a power cycle, setting this to a value like `5s` or `10s` can prevent authentication failures caused by connecting too quickly.
+* `reconnect_settle_time` (Time, default: `0s`): The delay after a disconnect before the ESP32 attempts to reconnect. If your pump takes a moment to boot up and prepare its encryption keys after a power cycle, setting this to a value like `5s` or `10s` can prevent BLE pairing failures caused by connecting too quickly.
 * `control_state_poll_interval` (Time, default: `30s`): How often the component actively polls the pump to see if the control mode or state was changed out-of-band (e.g., by a user physically pressing buttons on the pump faceplate, or by the pump executing its internal schedule). Setting this to `0s` disables the polling.
 
 ---
